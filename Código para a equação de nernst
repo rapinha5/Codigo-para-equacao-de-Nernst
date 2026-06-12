@@ -1,0 +1,38 @@
+#E = Eº -0,0592pH ; pH = (E-Eº)/-0.0592 ; como queremos em queremos em mV, dividimos (E-Eº) por 1000, ficando: pH = (E-Eº)/-59.2
+mV = float(input("Qual é a medida em mV do aparelho? "))
+PpC = float(input("Qual é o potencial padrão da célula, em mV? "))
+RpH = 7+ (mV-PpC)/-59.2 #RpH é a variável do resultado de mV para pH"
+#——————————————————————————
+#Lista do quão ácido ou básico é um valor de pH
+if RpH <=3:
+  C= "    Muito Ácido"
+elif RpH <7:
+  C= "         Ácido"
+elif RpH == 7:
+  C= "         Neutro"
+elif RpH <11:
+  C= "         Básico"
+else:
+  C= "   Muito Básico"
+#——————————————————————————
+#Padronização do pH para duas casas decimais.
+RpH = "{:.2f}".format(RpH)
+#——————————————————————————
+#Construção da tabela
+for i in range (0 , 3):
+  if i==0: 
+    A="Valor em mV    "
+    B= mV
+  elif i==1:
+    A="Resultado em pH"
+    B= "          {}".format(RpH)
+  else:
+    A="Características"
+    B= C
+#——————————————————————————
+#Tabela
+  print("—"*50)
+  print("|" , end="                          ") ,   print("|" , end="                     ") ,print("|" , end="") ,print("")
+  print("|     {}".format(A) , end="      ") ,   print("|" , end="{:15}      ".format(B)) ,print("|" , end="") ,print("")
+  print("|" , end="                          ") ,   print("|" , end="                     ") ,print("|" , end="") ,print("")
+  print("—"*50)
